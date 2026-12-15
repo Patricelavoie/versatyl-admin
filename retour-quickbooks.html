@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Adresse de retour OAuth de Versatyl Admin (vraie compagnie QuickBooks).
+     Intuit exige une adresse HTTPS en production: cette page renvoie aussitôt la
+     réponse d'Intuit (code, state, realmId) à l'application, qui écoute sur ce
+     poste seulement (127.0.0.1:8765). Le code ne sert à rien sans la clé secrète
+     de l'application, qui n'est jamais ici. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Versatyl Admin — QuickBooks</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", sans-serif; background: #f5f4f0; color: #1d2422; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #fff; border: 1px solid #e2e0d9; border-radius: 12px; padding: 24px 28px; max-width: 460px; }
+    a { color: #1f3a34; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Retour vers Versatyl Admin…</h2>
+    <p>Si rien ne se passe, gardez l'application Versatyl Admin ouverte sur ce poste, puis <a id="go" href="#">cliquez ici</a>.</p>
+  </div>
+  <script>
+    // Destination fixe: l'application sur ce poste. Rien d'autre n'est accepté.
+    var target = "http://127.0.0.1:8765/callback" + window.location.search;
+    document.getElementById("go").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
